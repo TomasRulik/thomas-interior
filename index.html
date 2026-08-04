@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thomas Interior</title>
+<title>Tomášův nábytek</title>
 <style>
 body{font-family:Arial;background:#f2f2f2;margin:20px}
 .box{max-width:1100px;margin:auto;background:#fff;padding:20px;border-radius:10px}
@@ -66,48 +66,9 @@ const base=document.getElementById('base');
 const topImg=document.getElementById('top');
 const cmp=document.getElementById('cmp');
 const line=document.getElementById('line');
-
-function read(file){
- return new Promise(res=>{
-   const fr=new FileReader();
-   fr.onload=e=>res(e.target.result);
-   fr.readAsDataURL(file);
- });
-}
-
-async function loadImages(){
- if(!f1.files[0]||!f2.files[0]) return;
- const s1=await read(f1.files[0]);
- const s2=await read(f2.files[0]);
-
- await new Promise(done=>{
-   let loaded=0;
-   function ok(){loaded++; if(loaded===2){cmp.style.display='block'; setPos(50); done();}}
-   base.onload=ok;
-   topImg.onload=ok;
-   base.src=s1;
-   topImg.src=s2;
- });
-}
-
-f1.onchange=loadImages;
-f2.onchange=loadImages;
-
-let pos=50;
-function setPos(p){
- pos=Math.max(0,Math.min(100,p));
- topImg.style.clipPath=`inset(0 ${100-pos}% 0 0)`;
- line.style.left=pos+"%";
-}
-let drag=false;
-cmp.addEventListener("pointerdown",e=>{drag=true;move(e);});
-window.addEventListener("pointerup",()=>drag=false);
-window.addEventListener("pointermove",e=>{if(drag)move(e);});
-
-function move(e){
- const r=cmp.getBoundingClientRect();
- setPos((e.clientX-r.left)/r.width*100);
-}
+function read(file){return new Promise(res=>{const fr=new FileReader();fr.onload=e=>res(e.target.result);fr.readAsDataURL(file);});}
+async function loadImages(){if(!f1.files[0]||!f2.files[0]) return; const s1=await read(f1.files[0]); const s2=await read(f2.files[0]); await new Promise(done=>{let loaded=0; function ok(){loaded++; if(loaded===2){cmp.style.display='block'; setPos(50); done();}} base.onload=ok; topImg.onload=ok; base.src=s1; topImg.src=s2;});}
+f1.onchange=loadImages;f2.onchange=loadImages;let pos=50;function setPos(p){pos=Math.max(0,Math.min(100,p));topImg.style.clipPath=`inset(0 ${100-pos}% 0 0)`;line.style.left=pos+"%";}let drag=false;cmp.addEventListener('pointerdown',e=>{drag=true;move(e);});window.addEventListener('pointerup',()=>drag=false);window.addEventListener('pointermove',e=>{if(drag)move(e);});function move(e){const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100);}
 </script>
 </div>
 </body>
