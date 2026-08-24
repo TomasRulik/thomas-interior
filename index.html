@@ -33,16 +33,16 @@
     <section class="section" id="ukazky"><div class="wrap"><div class="section-heading"><div class="eyebrow">Ukázky proměn</div><h2>Prázdný byt si zaslouží první dojem.</h2><p>Vizualizace pomáhá zájemci představit si, jak se v prostoru bude žít. Před/po je pro to nejvýmluvnější důkaz.</p></div><div class="portfolio-grid">
       <div class="sample">
         <div class="compare-container">
-          <img id="afterImage" src="images/kitchen-after-1.jpg" alt="Obývací pokoj - po">
+          <img src="images/IMG_8194_cca_3MB.jpg" alt="Obývací pokoj - po">
           <div class="compare-before">
-            <img id="beforeImage" src="images/kitchen-before-1.jpg" alt="Obývací pokoj - před">
+            <img src="images/IMG_8191_cca_3MB.jpg" alt="Obývací pokoj - před">
           </div>
-          <div class="compare-slider" id="compareSlider"></div>
+          <div class="compare-slider"></div>
         </div>
         <div class="sample-label">Obývací pokoj · před / po</div>
       </div>
-      <div class="sample"><div style="background:linear-gradient(135deg,#e4efdf 0%,#f2f7ee 100%);height:100%"></div><div class="sample-label">Ložnice · návrh</div></div>
-      <div class="sample"><div style="background:linear-gradient(135deg,#e4efdf 0%,#f2f7ee 100%);height:100%"></div></div>
+      <div class="sample"><img src="images/ChatGPT%20Image%206.%208.%202026%2018_39_02.png" alt="Ložnice návrh"><div class="sample-label">Ložnice · návrh</div></div>
+      <div class="sample"><img src="images/ChatGPT%20Image%2024.%208.%202026%2013_02_15.png" alt="Kuchyň návrh"><div class="sample-label">Kuchyň · návrh</div></div>
     </div></div></section>
     <section class="section demo" id="demo"><div class="wrap"><div class="section-heading"><div class="eyebrow">AI náhled pro POC</div><h2>Vyzkoušejte proměnu vlastního pokoje.</h2><p>Rychlý náhled pomocí AI – bez dlouhých emailů a diskuzí.</p></div><div class="studio"><div class="studio-top"><h3>Nahrát fotografii pokoje</h3><button id="keyToggle" type="button">Zobrazit klíč</button></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Váš OpenAI API klíč</label><input id="apiKey" type="password" placeholder="sk-..."></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Typ pokoje</label><select id="roomType" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option>Obývací pokoj</option><option>Ložnice</option><option>Kuchyně</option><option>Koupelna</option></select></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Styl vybavení</label><select id="styleType" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option>Moderní minimalistický</option><option>Skandinávský</option><option>Industriální</option><option>Klasický</option></select></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Dodatečné požadavky</label><textarea id="promptExtra" placeholder="Např: světlejší barvy, více rostlin..."></textarea></div><input id="imageInput" type="file" accept="image/*" style="margin-bottom:16px;display:block"><button id="generateButton" style="width:100%;background:var(--deep);color:#fff;padding:14px;border-radius:10px;font-weight:600;transition:background .2s">Vygenerovat návrh</button><div id="status" style="margin-top:16px;padding:12px;border-radius:8px;background:#e4efdf;color:var(--deep);display:none" class="status"><span id="statusText"></span><button id="statusClose" style="float:right;opacity:.6">×</button></div><div class="compare" id="compare"><img id="base" src="" alt="Originál"><img id="afterImage" src="" alt="Návrh"><div class="compare-slider-toggle"></div></div></div></div></section>
     <section class="section" id="jak"><div class="wrap"><div class="section-heading"><div class="eyebrow">Jak to funguje</div><h2>Od fotek k přesvědčivé prezentaci.</h2></div><div class="steps"><div class="step"><p>Focení nebo AI náhled vašeho prostoru.</p></div><div class="step"><p>Navrhneme nábytlek a dekoraci podle stylu nemovitosti.</p></div><div class="step"><p>Vygenerujeme fotorealistické vizualizace.</p></div><div class="step"><p>Předáme finální katalog s před/po srovnáním.</p></div></div></div></section>
@@ -54,27 +54,29 @@
   <script>
     // Compare slider functionality
     const compareContainer = document.querySelector('.compare-container');
-    const compareSlider = document.getElementById('compareSlider');
-    const beforeImage = document.getElementById('beforeImage');
+    const compareSlider = document.querySelector('.compare-slider');
+    const beforeImage = document.querySelector('.compare-before img');
     let isSliding = false;
 
-    function updateSliderPosition(e) {
-      if (!isSliding) return;
-      const rect = compareContainer.getBoundingClientRect();
-      let x = e.clientX - rect.left;
-      if (e.touches) x = e.touches[0].clientX - rect.left;
-      x = Math.max(0, Math.min(x, rect.width));
-      const percent = (x / rect.width) * 100;
-      compareSlider.style.left = percent + '%';
-      beforeImage.style.clipPath = `inset(0 0 0 ${percent}%)`;
-    }
+    if (compareContainer) {
+      function updateSliderPosition(e) {
+        if (!isSliding) return;
+        const rect = compareContainer.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        if (e.touches) x = e.touches[0].clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const percent = (x / rect.width) * 100;
+        compareSlider.style.left = percent + '%';
+        beforeImage.style.clipPath = `inset(0 0 0 ${percent}%)`;
+      }
 
-    compareContainer.addEventListener('mousedown', () => { isSliding = true; });
-    compareContainer.addEventListener('touchstart', () => { isSliding = true; });
-    document.addEventListener('mouseup', () => { isSliding = false; });
-    document.addEventListener('touchend', () => { isSliding = false; });
-    compareContainer.addEventListener('mousemove', updateSliderPosition);
-    compareContainer.addEventListener('touchmove', updateSliderPosition);
+      compareContainer.addEventListener('mousedown', () => { isSliding = true; });
+      compareContainer.addEventListener('touchstart', () => { isSliding = true; });
+      document.addEventListener('mouseup', () => { isSliding = false; });
+      document.addEventListener('touchend', () => { isSliding = false; });
+      compareContainer.addEventListener('mousemove', updateSliderPosition);
+      compareContainer.addEventListener('touchmove', updateSliderPosition);
+    }
 
     // Demo section functionality
     const imageInput = document.getElementById('imageInput');
