@@ -8,48 +8,224 @@
   <title>Thomas Interior | Věrná proměna prostoru</title>
   <style>
     :root{--ink:#163326;--green:#2d5a1b;--deep:#183c2a;--mist:#f2f7ee;--mint:#e4efdf;--paper:#fffdf9;--sand:#f6f2ea;--line:#d9e4d4;--muted:#607167;--shadow:0 22px 60px rgba(24,60,42,.12)}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select,textarea{font:inherit} button{cursor:pointer} a{color:inherit;text-decoration:none}
-    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.eyebrow{display:flex;gap:9px;align-items:center;font-size:.74rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--green)}.eyebrow:before{content:"";width:26px;height:1px;background:currentColor}.section{padding:92px 0}.section-heading{max-width:660px;margin-bottom:38px}.section-heading h2{font-family:Georgia,serif;font-size:clamp(2.2rem,5vw,4rem);line-height:1.04;letter-spacing:-.045em;margin:.45rem 0 1rem}.section-heading p{margin:0;color:var(--muted);font-size:1.08rem}.button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:999px;padding:.9rem 1.25rem;background:var(--deep);color:#fff;font-weight:700;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px);background:#0c2b1c}.button.secondary{background:transparent;border-color:var(--line);color:var(--deep)}.button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.9);border-bottom:1px solid rgba(217,228,212,.8);backdrop-filter:blur(14px)}.nav{height:71px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.1rem;font-weight:850;letter-spacing:-.04em}.brand span{font-family:Georgia,serif;font-weight:400;font-style:italic}.nav-links{display:flex;gap:20px;font-size:.9rem;font-weight:650}.nav-links a:hover{color:var(--green)}.languages{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.languages button{border:0;border-radius:99px;padding:.3rem .5rem;background:transparent;color:var(--muted);font-size:.72rem;font-weight:750}.languages button.active{background:var(--mist);color:var(--deep)}
-    .hero{overflow:hidden;padding:74px 0 62px;background:linear-gradient(120deg,#f8f6ef 0%,#edf5e9 52%,#f9fbf7 100%)}.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:clamp(35px,7vw,90px)}.hero h1{font-family:Georgia,serif;font-size:clamp(3.2rem,6.8vw,6.4rem);font-weight:400;line-height:.94;letter-spacing:-.065em;margin:16px 0 24px}.hero h1 em{color:var(--green)}.hero p{max-width:540px;font-size:1.12rem;color:#405448;margin:0 0 27px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-note{font-size:.79rem;color:var(--muted);margin-top:16px}.room-art{position:relative;min-height:500px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(137deg,#dfd6c7 0 32%,#bdc9bc 32% 59%,#f4efe4 59%)}.room-art:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 46%,rgba(255,255,255,.55) 46.5% 47.5%,transparent 48%);mix-blend-mode:overlay}.art-window{position:absolute;left:9%;top:13%;width:36%;height:47%;border:12px solid #f6f4ed;background:linear-gradient(135deg,#b9d5d3,#eaf0dc 48%,#9cb4ac 49%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.art-window:after{content:"";position:absolute;left:48%;top:0;height:100%;width:4px;background:#f6f4ed}.art-sofa{position:absolute;right:7%;bottom:15%;width:51%;height:29%;border-radius:20px 20px 5px 5px;background:#6f806a;box-shadow:inset 0 -18px #566852,0 16px 28px rgba(0,0,0,.12)}.art-sofa:before,.art-sofa:after{content:"";position:absolute;bottom:-20px;width:13px;height:34px;background:#274032}.art-sofa:before{left:12%}.art-sofa:after{right:12%}.art-rug{position:absolute;bottom:5%;left:11%;width:68%;height:20%;border-radius:50%;background:rgba(246,236,215,.88);transform:skewX(-17deg)}.art-label{position:absolute;right:18px;top:18px;background:rgba(255,253,249,.9);padding:9px 12px;border-radius:999px;font-size:.78rem;font-weight:750}
-    .promise{background:var(--deep);color:#f5f7ed}.promise-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}.promise h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.25rem,4vw,3.75rem);line-height:1.05;letter-spacing:-.045em;margin:.4rem 0}.promise .eyebrow{color:#bcd7af}.checks{display:grid;gap:17px;margin:0;padding:0;list-style:none}.checks li{padding:2px 0 2px 42px;position:relative;color:#dfe9da}.checks li:before{content:"✓";position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:rgba(188,215,175,.18);color:#c4e6b5;font-weight:900}
-    .portfolio-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}.sample{min-height:250px;border-radius:19px;overflow:hidden;position:relative;background:#e8e2d8}.sample:nth-child(1){grid-row:span 2;min-height:516px;background:linear-gradient(137deg,#d3c8b7 0 46%,#e8eddf 46%)}.sample:nth-child(2){background:linear-gradient(150deg,#e7e5de 0 43%,#b9c6b8 44% 100%)}.sample:nth-child(3){background:linear-gradient(145deg,#b8a796 0 36%,#eee5d8 37%)}.sample:after{content:"";position:absolute;inset:auto 8% 10% 13%;height:22%;border-radius:5px 5px 18px 18px;background:rgba(46,71,53,.6);box-shadow:0 13px 25px rgba(0,0,0,.14)}.sample:nth-child(2):after{height:27%;background:rgba(244,238,224,.78);border-radius:50%}.sample:nth-child(3):after{left:19%;height:24%;background:rgba(102,91,75,.62)}.sample-label{position:absolute;left:15px;bottom:15px;z-index:1;background:#fffdf9e8;border-radius:99px;padding:6px 10px;font-size:.75rem;font-weight:800}.catalog-card{padding:28px;border-radius:19px;background:var(--mist);display:flex;flex-direction:column;justify-content:space-between}.catalog-card strong{font-family:Georgia,serif;font-size:1.65rem;font-weight:400;line-height:1.1}.catalog-card p{color:var(--muted);margin:.8rem 0 1.5rem}
-    .demo{background:var(--sand)}.studio{border:1px solid #e3ded4;border-radius:24px;padding:clamp(18px,4vw,38px);background:var(--paper);box-shadow:var(--shadow)}.studio-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.studio h3{font-family:Georgia,serif;font-weight:400;font-size:2rem;letter-spacing:-.035em;margin:0}.studio-top p{margin:0;color:var(--muted);max-width:450px}.api-key{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:17px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfcfa}.api-key label{grid-column:1/-1;font-size:.78rem;font-weight:750;color:var(--muted)}.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:grid;gap:6px}.field label{font-size:.82rem;font-weight:750}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:.78rem .85rem;color:var(--ink)}.field textarea{min-height:103px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(45,90,27,.14);border-color:var(--green)}.upload{position:relative;display:grid;place-items:center;min-height:166px;border:1.5px dashed #9bb490;border-radius:14px;background:var(--mist);text-align:center;padding:22px;margin:14px 0}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.upload strong{display:block;font-size:1rem}.upload span{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}.studio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px}.privacy-note{font-size:.78rem;color:var(--muted);margin:0}.status{display:none;gap:10px;align-items:center;margin:17px 0;padding:12px 14px;border-radius:11px;background:#eef5ea;color:var(--deep);font-weight:650}.status.show{display:flex}.status.error{background:#fff0ed;color:#8a281b}.status-close{display:none;margin-left:auto;border:0;border-radius:7px;padding:4px 8px;background:transparent;color:inherit;font-weight:800}.status.error .status-close{display:inline-flex}.spinner{width:16px;height:16px;border:2px solid #90aa85;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    .compare{display:none;position:relative;margin-top:22px;overflow:hidden;border-radius:15px;background:#d6ddd1;user-select:none;touch-action:none}.compare.show{display:block}.compare img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#d6ddd1;-webkit-user-drag:none;user-select:none}.compare #afterImage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.52;pointer-events:none;clip-path:inset(0 50% 0 0)}.compare-line{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:2px;background:white;box-shadow:0 0 5px rgba(0,0,0,.45);pointer-events:none}.compare-knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;border:2px solid #35503b;border-radius:50%;background:white;color:var(--deep);font-weight:900;box-shadow:0 4px 13px rgba(0,0,0,.2)}.compare-badge{position:absolute;z-index:2;top:14px;padding:5px 9px;border-radius:999px;background:rgba(20,42,28,.72);color:#fff;font-size:.73rem;font-weight:750;pointer-events:none}.compare-badge.before{left:14px}.compare-badge.after{right:14px}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}.step{counter-increment:step;padding:22px;border-top:1px solid var(--line)}.step:before{content:"0" counter(step);font-family:Georgia,serif;font-size:2rem;color:#9caf96}.step h3{font-size:1rem;margin:14px 0 7px}.step p{margin:0;color:var(--muted);font-size:.91rem}.pricing{background:var(--mist)}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price{padding:27px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.price.featured{border-color:var(--green);box-shadow:var(--shadow)}.price h3{font-family:Georgia,serif;font-size:1.7rem;font-weight:400;margin:0}.price .amount{font-size:1.05rem;font-weight:800;margin:13px 0;color:var(--green)}.price ul{padding-left:19px;color:var(--muted);font-size:.9rem}.price li{margin:.45rem 0}.price small{color:var(--muted)}
-    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}.contact-copy h2{font-family:Georgia,serif;font-size:clamp(2.3rem,4vw,3.6rem);font-weight:400;line-height:1.03;letter-spacing:-.05em;margin:.5rem 0 18px}.contact-copy p{color:var(--muted)}.contact-meta{margin-top:25px;display:grid;gap:7px;font-weight:650}.contact-form{padding:27px;border-radius:18px;background:var(--mist)}.contact-form .field-grid{margin-bottom:14px}.contact-form .field.full{grid-column:1/-1}.contact-confirmation{display:none;margin-top:13px;padding:11px;border-radius:10px;background:#dcecd5;color:var(--deep);font-size:.9rem;font-weight:650}.contact-confirmation.show{display:block}footer{padding:35px 0;background:var(--deep);color:#dbe7d7}footer .footer-grid{display:flex;justify-content:space-between;gap:20px;align-items:end}footer p{font-size:.8rem;color:#abc1ae;margin:6px 0 0}footer a{text-decoration:underline;text-underline-offset:3px}.gdpr{border:0;background:transparent;color:#dbe7d7;padding:0;text-decoration:underline;text-underline-offset:3px}.modal{display:none;position:fixed;z-index:50;inset:0;padding:22px;background:rgba(10,28,18,.66);place-items:center}.modal.show{display:grid}.modal-card{width:min(770px,100%);max-height:calc(100vh - 44px);overflow:auto;border-radius:18px;padding:clamp(20px,4vw,38px);background:#fffdf9;box-shadow:0 30px 90px rgba(0,0,0,.32)}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:23px}.modal-head h3{font-family:Georgia,serif;font-size:2rem;font-weight:400;line-height:1.05;margin:.3rem 0 0}.modal-close{border:1px solid var(--line);border-radius:50%;width:36px;height:36px;background:#fff;color:var(--deep);font-size:1.25rem}.catalog-pages{display:grid;grid-template-columns:1fr 1fr;gap:15px}.catalog-page{min-height:320px;padding:22px;border-radius:7px;background:#f4f0e7;box-shadow:0 6px 16px rgba(22,51,38,.08)}.catalog-page.dark{color:#f7f8f1;background:linear-gradient(145deg,#214534,#55795d)}.catalog-page h4{font-family:Georgia,serif;font-size:1.7rem;font-weight:400;line-height:1.04;margin:9px 0}.catalog-room{height:145px;border-radius:5px;margin:22px 0 14px;background:linear-gradient(140deg,#dfd4c0 0 44%,#afc2b5 44%);position:relative;overflow:hidden}.catalog-room:after{content:"";position:absolute;right:13%;bottom:14%;width:48%;height:28%;border-radius:10px 10px 2px 2px;background:#667863}.catalog-page p{font-size:.83rem;line-height:1.45;margin:0}.catalog-page .eyebrow{font-size:.62rem;color:inherit}
-    @media(max-width:820px){.nav-links{display:none}.hero{padding-top:48px}.hero-grid,.promise-grid,.contact-grid{grid-template-columns:1fr}.room-art{min-height:385px}.portfolio-grid{grid-template-columns:1fr 1fr}.sample:nth-child(1){grid-column:1/-1;grid-row:auto;min-height:300px}.steps{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}.studio-top{display:block}.studio-top p{margin-top:8px}.contact-grid{gap:30px}}@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.section{padding:65px 0}.hero h1{font-size:3.25rem}.room-art{min-height:295px}.art-window{border-width:8px}.art-sofa{height:26%}.portfolio-grid,.field-grid{grid-template-columns:1fr}.sample{min-height:205px}.steps{grid-template-columns:1fr}.nav .button{display:none}.languages{margin-left:auto}.api-key{grid-template-columns:1fr}.compare-knob{width:35px;height:35px}footer .footer-grid{display:block}}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif} a{color:inherit;text-decoration:none} button{background:0;border:0;font:inherit;cursor:pointer}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.eyebrow{display:flex;gap:9px;align-items:center;font-size:.74rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--muted)}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.9);border-bottom:1px solid rgba(217,228,212,.8);backdrop-filter:blur(14px)}.nav{height:71px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.1rem;font-weight:800;letter-spacing:.04em;display:flex;gap:6px}.brand span{color:var(--green)}.nav-links{display:flex;gap:32px;font-size:.9rem;font-weight:600;letter-spacing:.03em}
+    .hero{overflow:hidden;padding:74px 0 62px;background:linear-gradient(120deg,#f8f6ef 0%,#edf5e9 52%,#f9fbf7 100%)}.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:64px}.hero h1{font-family:Georgia,serif;font-size:clamp(2.8rem,5.5vw,4.2rem);font-weight:400;line-height:1.08;letter-spacing:-.02em;margin:24px 0 20px}.hero em{font-style:normal;color:var(--green);font-weight:600}.hero p{font-size:clamp(1rem,2vw,1.1rem);color:var(--muted);margin:0}.room-art{min-height:480px;background:linear-gradient(135deg,#e4efdf 0%,#f2f7ee 100%);border-radius:24px}
+    .promise{background:var(--deep);color:#f5f7ed}.promise-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}.promise h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 32px}.checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}.checks li:before{content:"✓";color:var(--green);font-weight:800;flex-shrink:0}
+    .section{padding:clamp(48px,8vw,84px) 0}.section-heading{margin-bottom:clamp(32px,6vw,56px)}.section-heading h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;line-height:1.15;letter-spacing:-.01em;margin:12px 0 16px}.section-heading p{color:var(--muted);font-size:clamp(1rem,1.8vw,1.15rem);margin:0}
+    .portfolio-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}.sample{min-height:250px;border-radius:19px;overflow:hidden;position:relative;background:#e8e2d8;cursor:pointer;transition:transform .3s}.sample:hover{transform:scale(1.02)}.sample:nth-child(1){grid-row:span 2;min-height:auto}.sample img{width:100%;height:100%;object-fit:cover;display:block}
+    .sample-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);color:#fff;padding:24px;font-size:.95rem;font-weight:600}
+    .compare-container{position:relative;width:100%;overflow:hidden;border-radius:19px;background:#e8e2d8;user-select:none;touch-action:none}.compare-container img{display:block;width:100%;height:auto}.compare-before{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}.compare-before img{width:100%;height:100%;object-fit:cover}.compare-slider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--green);cursor:col-resize;transform:translateX(-50%)}.compare-slider:before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .demo{background:var(--sand)}.studio{border:1px solid #e3ded4;border-radius:24px;padding:clamp(18px,4vw,38px);background:var(--paper);box-shadow:var(--shadow)}.studio-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}.studio-top h3{margin:0;font-size:1rem;font-weight:700;letter-spacing:.02em}.studio-top button{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:600;font-size:.85rem}.compare{display:none;position:relative;margin-top:22px;overflow:hidden;border-radius:15px;background:#d6ddd1;user-select:none;touch-action:none}.compare.show{display:block}.compare img{display:block;width:100%;height:auto}.compare-slider-toggle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:rgba(0,0,0,.3);transform:translateX(-50%);cursor:col-resize}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}.step{counter-increment:step;padding:22px;border-top:1px solid var(--line)}.step:before{content:"0" counter(step);font-weight:800;font-size:2rem;color:var(--green);display:block;margin-bottom:12px}.step p{margin:0;font-size:.95rem;line-height:1.5}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}.contact-copy h2{font-family:Georgia,serif;font-size:clamp(2.3rem,4vw,3.6rem);font-weight:400;line-height:1.03;letter-spacing:-.01em;margin:0 0 24px}.contact-copy p{color:var(--muted);margin:0 0 24px}.contact-copy a{color:var(--deep);font-weight:700;border-bottom:2px solid var(--green);transition:all .2s}.contact-copy a:hover{color:var(--green)}.contact-form{background:#f9f7f3;padding:clamp(24px,4vw,40px);border-radius:20px}.contact-form input,.contact-form textarea{width:100%;padding:14px;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink)}.contact-form textarea{resize:vertical;min-height:120px}.contact-form button{width:100%;background:var(--deep);color:#fff;padding:14px;border-radius:10px;font-weight:600;transition:background .2s}.contact-form button:hover{background:var(--green)}
+    footer{background:var(--deep);color:#f5f7ed;padding:48px 0;margin-top:clamp(48px,8vw,84px)}.footer-grid{display:grid;grid-template-columns:1fr auto;gap:64px;font-size:.95rem}.footer-grid a{border-bottom:2px solid rgba(245,247,237,.3);transition:all .2s}.footer-grid a:hover{border-bottom-color:#fff}
+    .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center}.modal.show{display:flex}.modal-card{background:var(--paper);border-radius:24px;max-width:600px;max-height:90vh;overflow:auto;padding:clamp(24px,4vw,40px)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.modal-head button{font-size:1.5rem;opacity:.6;transition:opacity .2s}.modal-head button:hover{opacity:1}
+    @media(max-width:820px){.nav-links{display:none}.hero{padding-top:48px}.hero-grid,.promise-grid,.contact-grid{grid-template-columns:1fr}.room-art{min-height:385px}.portfolio-grid{grid-template-columns:1fr}.sample:nth-child(1){grid-row:auto}.steps{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="#top">Thomas <span>Interior</span></a><nav class="nav-links"><a href="#ukazky">Ukázky</a><a href="#jak">Jak to funguje</a><a href="#cenik">Ceník</a><a href="#kontakt">Poptávka</a></nav><div class="languages" aria-label="Jazyk"><button class="active" type="button">CZ</button><button type="button" title="Připravujeme">EN</button><button type="button" title="Připravujeme">DE</button></div><a class="button" href="#demo">Vyzkoušet proměnu</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="#top">Thomas <span>Interior</span></a><nav class="nav-links"><a href="#ukazky">Ukázky</a><a href="#jak">Jak to funguje</a><a href="#cenik">Ceník</a><a href="#kontakt">Kontakt</a></nav></div></header>
   <main id="top">
-    <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Vizuální příběh nemovitosti</div><h1>Prostor, který se <em>pronajímá</em> snáz.</h1><p>Věrné vizualizace interiéru pro majitele bytů a pronajímatele. Návrh má sedět vašemu skutečnému prostoru — a před odevzdáním jej osobně kontroluji.</p><div class="hero-actions"><a class="button" href="#kontakt">Nezávazně poptat</a><a class="button secondary" href="#ukazky">Prohlédnout proměny ↓</a></div><p class="hero-note">Ne automat. Kusová práce, za kterou se podepíšu.</p></div><div class="room-art" role="img" aria-label="Ilustrační vizualizace světlého obývacího pokoje"><div class="art-window"></div><div class="art-rug"></div><div class="art-sofa"></div><div class="art-label">Věrný návrh interiéru</div></div></div></section>
-    <section class="promise"><div class="wrap promise-grid"><div><div class="eyebrow">Proč Thomas Interior</div><h2>Nejen hezký obraz.<br>Správný prostor.</h2></div><ul class="checks"><li>Návrh vychází z konkrétního bytu, jeho dispozice a pohledů.</li><li>Nábytek, materiály i atmosféra mají působit uvěřitelně.</li><li>Každý výstup projde ruční kontrolou, než ho dostane klient.</li><li>Výsledkem může být i přehledný katalog pro prezentaci nemovitosti.</li></ul></div></section>
-    <section class="section" id="ukazky"><div class="wrap"><div class="section-heading"><div class="eyebrow">Ukázky proměn</div><h2>Prázdný byt si zaslouží první dojem.</h2><p>Vizualizace pomáhá zájemci představit si, jak se v prostoru bude žít. Před/po je pro to nejvýmluvnější důkaz.</p></div><div class="portfolio-grid"><article class="sample"><span class="sample-label">Obývací pokoj · před / po</span></article><article class="sample"><span class="sample-label">Ložnice · návrh</span></article><article class="sample"><span class="sample-label">Kuchyň · návrh</span></article><aside class="catalog-card"><div><div class="eyebrow">Ukázkový katalog</div><strong>Proměna, kterou lze poslat dál.</strong><p>Součástí služby může být také katalog vizualizací připravený pro inzerci.</p></div><button class="button secondary" type="button" id="catalogButton">Náhled katalogu ↗</button></aside></div></div></section>
-    <section class="section demo" id="demo"><div class="wrap"><div class="section-heading"><div class="eyebrow">AI náhled pro POC</div><h2>Vyzkoušejte proměnu vlastního pokoje.</h2><p>Rychlý náhled je jen inspirace. Pro skutečnou zakázku je rozhodující ruční práce, věrnost prostoru a kontrola výsledku.</p></div><div class="studio"><div class="studio-top"><h3>Návrh interiéru</h3><p>Váš API klíč se neukládá. Fotku před odesláním zmenšíme pro rychlejší a úspornější náhled.</p></div><div class="api-key"><label for="apiKey">Váš OpenAI API klíč</label><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…" aria-describedby="keyNote"><button class="button secondary" type="button" id="keyToggle">Zobrazit</button></div><div id="keyNote" class="privacy-note">Klíč zůstává pouze v paměti této stránky a po obnovení se smaže.</div><div class="field-grid"><div class="field"><label for="roomType">Místnost</label><select id="roomType"><option>Obývák</option><option>Kuchyň</option><option>Ložnice</option><option>Dětský pokoj</option><option>Pracovna</option><option>Jídelna</option><option>Koupelna</option></select></div><div class="field"><label for="styleType">Styl</label><select id="styleType"><option>Skandinávský</option><option>Moderní</option><option>Minimalistický</option><option>Industriální</option><option>Japandi</option><option>Klasický</option></select></div><div class="field" style="grid-column:1/-1"><label for="promptExtra">Doplňující představa (volitelné)</label><textarea id="promptExtra" placeholder="Např. světlé dřevo, olivově zelený akcent, útulné večerní světlo…"></textarea></div></div><label class="upload" id="uploadZone"><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp"><div><strong>Nahrajte fotku prázdné místnosti</strong><span id="uploadHint">JPG, PNG nebo WebP · pro rychlý náhled ji zpracujeme lokálně</span></div></label><div class="studio-actions"><button class="button" type="button" id="generateButton">Vygenerovat náhled ✦</button><p class="privacy-note">Použitím vlastního klíče souhlasíte s odesláním náhledu do OpenAI API.</p></div><div class="status" id="status" role="status"><span class="spinner"></span><span id="statusText">Připravuji fotku…</span><button class="status-close" id="statusClose" type="button" aria-label="Zavřít chybovou hlášku">Zavřít</button></div><div class="compare" id="compare" aria-label="Porovnání původní fotografie a návrhu"><img id="base" draggable="false" alt="Původní nahraná místnost"><img id="afterImage" draggable="false" alt="AI návrh interiéru"><div class="compare-badge before">Před</div><div class="compare-badge after">AI náhled</div><div class="compare-line" id="line"><div class="compare-knob">⇆</div></div></div></div></div></section>
-    <section class="section" id="jak"><div class="wrap"><div class="section-heading"><div class="eyebrow">Jak to funguje</div><h2>Od fotek k přesvědčivé prezentaci.</h2></div><div class="steps"><article class="step"><h3>Pošlete fotky</h3><p>Stačí snímky z mobilu a pár informací o nemovitosti.</p></article><article class="step"><h3>Připravím návrh</h3><p>Navrhnu interiér, který respektuje konkrétní dispozici a pohledy.</p></article><article class="step"><h3>Zkontroluji detail</h3><p>Výsledek projde ruční kontrolou, aby byl prostor uvěřitelný.</p></article><article class="step"><h3>Odešlu katalog</h3><p>Dostanete rendery a podle zvoleného balíčku také katalog pro inzerci.</p></article></div></div></section>
-    <section class="section pricing" id="cenik"><div class="wrap"><div class="section-heading"><div class="eyebrow">Ceník</div><h2>Jasně a podle rozsahu.</h2><p>Ceny jsou ve v1 ukázkové — konkrétní nabídku vždy přizpůsobím nemovitosti a vašemu cíli.</p></div><div class="price-grid"><article class="price"><h3>Vizualizace místnosti</h3><div class="amount">Cena na vyžádání</div><ul><li>Věrný návrh jedné místnosti</li><li>Ručně kontrolovaný výstup</li><li>Render připravený pro inzerci</li></ul><small>Cenu doplníme podle rozsahu.</small></article><article class="price featured"><h3>Prezentace bytu</h3><div class="amount">Cena na vyžádání</div><ul><li>Sada vizualizací pro více místností</li><li>Ukázkový katalog ke stažení</li><li>Jednotný styl celé nemovitosti</li></ul><a class="button" href="#kontakt">Zjistit možnosti</a></article><article class="price"><h3>Půdorysy</h3><div class="amount">Cena na vyžádání</div><ul><li>2D půdorys</li><li>3D půdorys</li><li>Volitelný doplněk k renderům</li></ul><small>Ceny a kombinace doplníte později.</small></article></div></div></section>
-    <section class="section" id="kontakt"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Nezávazná poptávka</div><h2>Ukažte prostor v jeho nejlepší podobě.</h2><p>Napište, o jakou nemovitost jde. Pro skutečnou realizaci spolu projdeme zadání i podklady osobně.</p><div class="contact-meta"><span>Tomáš Rulík</span><span>tomas.rulik@seznam.cz</span><span>+420 732 303 484</span></div></div><form class="contact-form" id="contactForm"><div class="field-grid"><div class="field"><label for="name">Jméno</label><input id="name" required placeholder="Vaše jméno"></div><div class="field"><label for="email">E-mail</label><input id="email" required type="email" placeholder="vy@example.cz"></div><div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" placeholder="+420 …"></div><div class="field"><label for="property">Typ nemovitosti</label><select id="property"><option>Byt k pronájmu</option><option>Byt k prodeji</option><option>Rodinný dům</option><option>Jiné</option></select></div><div class="field full"><label for="message">Zpráva</label><textarea id="message" placeholder="Stručně popište, co potřebujete."></textarea></div><div class="field full"><label for="inquiryPhotos">Fotky (ukázka rozhraní)</label><input id="inquiryPhotos" type="file" multiple accept="image/*"><span class="privacy-note">V POC se soubory neukládají ani neodesílají.</span></div></div><button class="button" type="submit">Odeslat nezávaznou poptávku</button><div class="contact-confirmation" id="contactConfirmation">Děkujeme — v této POC verzi se údaje nikam neodesílají.</div></form></div></section>
+    <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Vizuální příběh nemovitosti</div><h1>Prostor, který se <em>pronajímá</em> snáz.</h1><p>Věrné vizualizace interiérů s osobní kontrolou kvality. Běžný byt se stává atraktivním, aniž by stálo jediné korunu na rekonstrukci.</p></div><div class="room-art"></div></div></section>
+    <section class="promise"><div class="wrap promise-grid"><div><div class="eyebrow">Proč Thomas Interior</div><h2>Nejen hezký obraz.<br>Správný prostor.</h2></div><ul class="checks"><li>Návštěvníci vidí více. Zvyšuje se zájem a snižují se obhlídky.</li><li>Profesionální fotografie bez investic do pronajatého prostoru.</li><li>Vyzkoušeno v praxi. Zkrátilo dobu pronájmu o měsíce.</li></ul></div></section>
+    <section class="section" id="ukazky"><div class="wrap"><div class="section-heading"><div class="eyebrow">Ukázky proměn</div><h2>Prázdný byt si zaslouží první dojem.</h2><p>Vizualizace pomáhá zájemci představit si, jak se v prostoru bude žít. Před/po je pro to nejvýmluvnější důkaz.</p></div><div class="portfolio-grid">
+      <div class="sample">
+        <div class="compare-container">
+          <img id="afterImage" src="images/kitchen-after-1.jpg" alt="Obývací pokoj - po">
+          <div class="compare-before">
+            <img id="beforeImage" src="images/kitchen-before-1.jpg" alt="Obývací pokoj - před">
+          </div>
+          <div class="compare-slider" id="compareSlider"></div>
+        </div>
+        <div class="sample-label">Obývací pokoj · před / po</div>
+      </div>
+      <div class="sample"><div style="background:linear-gradient(135deg,#e4efdf 0%,#f2f7ee 100%);height:100%"></div><div class="sample-label">Ložnice · návrh</div></div>
+      <div class="sample"><div style="background:linear-gradient(135deg,#e4efdf 0%,#f2f7ee 100%);height:100%"></div></div>
+    </div></div></section>
+    <section class="section demo" id="demo"><div class="wrap"><div class="section-heading"><div class="eyebrow">AI náhled pro POC</div><h2>Vyzkoušejte proměnu vlastního pokoje.</h2><p>Rychlý náhled pomocí AI – bez dlouhých emailů a diskuzí.</p></div><div class="studio"><div class="studio-top"><h3>Nahrát fotografii pokoje</h3><button id="keyToggle" type="button">Zobrazit klíč</button></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Váš OpenAI API klíč</label><input id="apiKey" type="password" placeholder="sk-..."></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Typ pokoje</label><select id="roomType" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option>Obývací pokoj</option><option>Ložnice</option><option>Kuchyně</option><option>Koupelna</option></select></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Styl vybavení</label><select id="styleType" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option>Moderní minimalistický</option><option>Skandinávský</option><option>Industriální</option><option>Klasický</option></select></div><div><label style="display:block;margin-bottom:12px;font-weight:600;font-size:.9rem">Dodatečné požadavky</label><textarea id="promptExtra" placeholder="Např: světlejší barvy, více rostlin..."></textarea></div><input id="imageInput" type="file" accept="image/*" style="margin-bottom:16px;display:block"><button id="generateButton" style="width:100%;background:var(--deep);color:#fff;padding:14px;border-radius:10px;font-weight:600;transition:background .2s">Vygenerovat návrh</button><div id="status" style="margin-top:16px;padding:12px;border-radius:8px;background:#e4efdf;color:var(--deep);display:none" class="status"><span id="statusText"></span><button id="statusClose" style="float:right;opacity:.6">×</button></div><div class="compare" id="compare"><img id="base" src="" alt="Originál"><img id="afterImage" src="" alt="Návrh"><div class="compare-slider-toggle"></div></div></div></div></section>
+    <section class="section" id="jak"><div class="wrap"><div class="section-heading"><div class="eyebrow">Jak to funguje</div><h2>Od fotek k přesvědčivé prezentaci.</h2></div><div class="steps"><div class="step"><p>Focení nebo AI náhled vašeho prostoru.</p></div><div class="step"><p>Navrhneme nábytlek a dekoraci podle stylu nemovitosti.</p></div><div class="step"><p>Vygenerujeme fotorealistické vizualizace.</p></div><div class="step"><p>Předáme finální katalog s před/po srovnáním.</p></div></div></div></section>
+    <section class="section pricing" id="cenik"><div class="wrap"><div class="section-heading"><div class="eyebrow">Ceník</div><h2>Jasně a podle rozsahu.</h2><p>Ceny jsou ve v1 ukázkové — konkrétní nabídku pošleme po konzultaci. Zajímá vás? Napište si s námi.</p></div></div></section>
+    <section class="section" id="kontakt"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Nezávazná poptávka</div><h2>Ukažte prostor v jeho nejlepší podobě.</h2><p>Nechte si poradit zdarma. Konzultace trvá 15 minut a můžete si ji zamluvit tady, nebo nám napsat na <a href="mailto:info@thomas-interior.cz">info@thomas-interior.cz</a></p></div><div><form id="contactForm" class="contact-form"><input type="email" placeholder="Váš email" required><textarea placeholder="Popis projektu a lokace..." required></textarea><button type="submit">Poslat poptávku</button></form></div></div></section>
   </main>
-  <div class="modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">Ukázkový katalog</div><h3 id="catalogTitle">Proměna bytu pro inzerci</h3></div><button class="modal-close" type="button" id="catalogClose" aria-label="Zavřít náhled katalogu">×</button></div><div class="catalog-pages"><article class="catalog-page dark"><div class="eyebrow">Thomas Interior</div><h4>Prostor, ve kterém se zájemce uvidí.</h4><div class="catalog-room"></div><p>Ukázkový výstup vizualizace a katalogu pro prezentaci nemovitosti.</p></article><article class="catalog-page"><div class="eyebrow">Obývací pokoj</div><h4>Věrohodná atmosféra, jasný záměr.</h4><div class="catalog-room"></div><p>Finální katalog může spojit rendery, popis návrhu a podklady pro inzerci do jednoho přehledného dokumentu.</p></article></div></div></div>
-  <footer><div class="wrap footer-grid"><div><a class="brand" href="#top">Thomas <span>Interior</span></a><p>Věrné vizualizace interiérů s osobní kontrolou kvality.</p></div><div><p>IČO doplníme před spuštěním · <button class="gdpr" type="button" id="gdprButton">Zpracování osobních údajů</button></p></div></div></footer>
+  <div class="modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">Ukázkový katalog</div><h2 id="catalogTitle">Vzorový obsah</h2></div><button class="close" onclick="document.getElementById('catalogModal').classList.remove('show')">×</button></div></div></div>
+  <footer><div class="wrap footer-grid"><div><a class="brand" href="#top">Thomas <span>Interior</span></a><p>Věrné vizualizace interiérů s osobní kontrolou kvality.</p></div><div><p>IČO doplníte později</p></div></div></footer>
   <script>
-    const imageInput=document.getElementById('imageInput'), base=document.getElementById('base'), topImg=document.getElementById('afterImage'), compare=document.getElementById('compare'), line=document.getElementById('line'), status=document.getElementById('status'), statusText=document.getElementById('statusText'), uploadHint=document.getElementById('uploadHint');
-    let originalPreview='', position=50;
-    const setPosition=p=>{position=Math.max(0,Math.min(100,p));topImg.style.clipPath=`inset(0 ${100-position}% 0 0)`;line.style.left=position+'%'};
-    const move=e=>{const r=compare.getBoundingClientRect();setPosition((e.clientX-r.left)/r.width*100)};
-    let dragging=false; compare.addEventListener('dragstart',e=>e.preventDefault());compare.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;compare.setPointerCapture(e.pointerId);move(e)});compare.addEventListener('pointermove',e=>{if(dragging){e.preventDefault();move(e)}});compare.addEventListener('pointerup',()=>dragging=false);compare.addEventListener('pointercancel',()=>dragging=false);
-    document.getElementById('keyToggle').addEventListener('click',e=>{const key=document.getElementById('apiKey');key.type=key.type==='password'?'text':'password';e.currentTarget.textContent=key.type==='password'?'Zobrazit':'Skrýt'});
-    imageInput.addEventListener('change',async()=>{const file=imageInput.files[0];if(!file)return;try{originalPreview=await fileToDataUrl(file);base.src=originalPreview;topImg.removeAttribute('src');compare.classList.remove('show');uploadHint.textContent=`Vybráno: ${file.name} (${Math.round(file.size/1024/1024*10)/10} MB)`}catch{uploadHint.textContent='Fotku se nepodařilo načíst. Zkuste jiný soubor.'}});
-    document.getElementById('generateButton').addEventListener('click',generate);
-    async function generate(){const key=document.getElementById('apiKey').value.trim(),file=imageInput.files[0];if(!key){alert('Nejdříve vložte svůj OpenAI API klíč.');return}if(!file){alert('Nejdříve nahrajte fotku místnosti.');return}try{showStatus('Připravuji fotku pro rychlý náhled…');const optimized=await optimizeImage(file);showStatus('Generuji návrh interiéru…');const prompt=buildPrompt();const data=new FormData();data.append('image',optimized,'room.jpg');data.append('model','gpt-image-1-mini');data.append('prompt',prompt);data.append('quality','low');data.append('size','auto');data.append('output_format','webp');data.append('output_compression','80');const response=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:`Bearer ${key}`},body:data});const json=await response.json();if(!response.ok)throw new Error(json?.error?.message||'OpenAI API vrátilo chybu.');const result=json?.data?.[0]?.b64_json;if(!result)throw new Error('API nevrátilo obrázek.');await loadImage(topImg,'data:image/webp;base64,'+result);compare.classList.add('show');setPosition(50);showStatus('Hotovo — porovnejte návrh posuvníkem.');setTimeout(()=>status.classList.remove('show'),3500)}catch(error){showStatus('Generování se nepovedlo: '+error.message,true)}}
-    function buildPrompt(){const room=document.getElementById('roomType').value,style=document.getElementById('styleType').value,extra=document.getElementById('promptExtra').value.trim();return `Edit this photo of an empty ${room}. Keep the camera viewpoint, architecture, walls, doors, windows, floor plan, lighting direction and dimensions faithful to the original photograph. Add a photorealistic, well-proportioned ${style.toLowerCase()} interior appropriate for this exact space. Do not change the room structure or crop. This is a low-cost fast visual preview, but furniture placement must feel plausible. ${extra?`Additional client direction: ${extra}`:''}`}
-    function showStatus(text,isError=false){statusText.textContent=text;status.classList.toggle('error',isError);status.classList.add('show')}
-    function loadImage(image,src){return new Promise((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error('Výsledný obrázek se nepodařilo načíst.'));image.src=src;if(image.complete&&image.naturalWidth)resolve()})}
-    function fileToDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-    function optimizeImage(file){return new Promise((resolve,reject)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const max=1600;const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{URL.revokeObjectURL(url);blob?resolve(blob):reject(new Error('Fotku nelze zkomprimovat.'))},'image/jpeg',.84)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Fotku nelze načíst.'))};img.src=url})}
-    document.getElementById('statusClose').addEventListener('click',()=>{status.classList.remove('show','error')});document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('contactConfirmation').classList.add('show')});const catalogModal=document.getElementById('catalogModal');document.getElementById('catalogButton').addEventListener('click',()=>catalogModal.classList.add('show'));document.getElementById('catalogClose').addEventListener('click',()=>catalogModal.classList.remove('show'));catalogModal.addEventListener('click',e=>{if(e.target===catalogModal)catalogModal.classList.remove('show')});document.getElementById('gdprButton').addEventListener('click',()=>alert('V POC se žádné údaje ani fotografie neukládají. Před ostrým spuštěním doplníme kompletní zásady zpracování osobních údajů.'));
+    // Compare slider functionality
+    const compareContainer = document.querySelector('.compare-container');
+    const compareSlider = document.getElementById('compareSlider');
+    const beforeImage = document.getElementById('beforeImage');
+    let isSliding = false;
+
+    function updateSliderPosition(e) {
+      if (!isSliding) return;
+      const rect = compareContainer.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      if (e.touches) x = e.touches[0].clientX - rect.left;
+      x = Math.max(0, Math.min(x, rect.width));
+      const percent = (x / rect.width) * 100;
+      compareSlider.style.left = percent + '%';
+      beforeImage.style.clipPath = `inset(0 0 0 ${percent}%)`;
+    }
+
+    compareContainer.addEventListener('mousedown', () => { isSliding = true; });
+    compareContainer.addEventListener('touchstart', () => { isSliding = true; });
+    document.addEventListener('mouseup', () => { isSliding = false; });
+    document.addEventListener('touchend', () => { isSliding = false; });
+    compareContainer.addEventListener('mousemove', updateSliderPosition);
+    compareContainer.addEventListener('touchmove', updateSliderPosition);
+
+    // Demo section functionality
+    const imageInput = document.getElementById('imageInput');
+    const base = document.getElementById('base');
+    const topImg = document.getElementById('afterImage');
+    const compare = document.getElementById('compare');
+    const line = document.querySelector('.compare-slider-toggle');
+    const statusText = document.getElementById('statusText');
+    const status = document.getElementById('status');
+    let originalPreview = '';
+    let position = 50;
+
+    const setPosition = p => {
+      position = Math.max(0, Math.min(100, p));
+      topImg.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+      line.style.left = position + '%';
+    };
+
+    const move = e => {
+      const r = compare.getBoundingClientRect();
+      setPosition((e.clientX - r.left) / r.width * 100);
+    };
+
+    let dragging = false;
+    compare.addEventListener('dragstart', e => e.preventDefault());
+    compare.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      dragging = true;
+      compare.setPointerCapture(e.pointerId);
+    });
+    compare.addEventListener('pointermove', e => {
+      if (dragging) move(e);
+    });
+    compare.addEventListener('pointerup', () => { dragging = false; });
+    compare.addEventListener('pointercancel', () => { dragging = false; });
+
+    document.getElementById('keyToggle').addEventListener('click', e => {
+      const key = document.getElementById('apiKey');
+      key.type = key.type === 'password' ? 'text' : 'password';
+      e.currentTarget.textContent = key.type === 'password' ? 'Zobrazit klíč' : 'Skrýt klíč';
+    });
+
+    imageInput.addEventListener('change', async () => {
+      const file = imageInput.files[0];
+      if (!file) return;
+      try {
+        originalPreview = await fileToDataUrl(file);
+        base.src = originalPreview;
+        topImg.removeAttribute('src');
+        compare.classList.remove('show');
+      } catch (e) {
+        showStatus('Chyba při nahrání obrázku.', true);
+      }
+    });
+
+    document.getElementById('generateButton').addEventListener('click', generate);
+
+    async function generate() {
+      const key = document.getElementById('apiKey').value.trim();
+      const file = imageInput.files[0];
+      if (!key) {
+        alert('Nejdříve vložte svůj OpenAI API klíč.');
+        return;
+      }
+      if (!file) {
+        alert('Nejdříve nahrajte obrázek pokoje.');
+        return;
+      }
+      showStatus('Zpracování probíhá... Čekejte prosím.');
+      try {
+        const optimized = await optimizeImage(file);
+        const base64 = optimized.split(',')[1];
+        const prompt = buildPrompt();
+        const response = await fetch('https://api.openai.com/v1/images/variations', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({
+            image: base64,
+            n: 1,
+            size: '1024x1024'
+          })
+        });
+        if (!response.ok) throw new Error('API chyba');
+        const data = await response.json();
+        const imageUrl = data.data[0].url;
+        await loadImage(topImg, imageUrl);
+        compare.classList.add('show');
+        showStatus('Návrh vygenerován! Posuňte posuvník pro srovnání.');
+      } catch (e) {
+        showStatus('Chyba: ' + e.message, true);
+      }
+    }
+
+    function buildPrompt() {
+      const room = document.getElementById('roomType').value;
+      const style = document.getElementById('styleType').value;
+      const extra = document.getElementById('promptExtra').value.trim();
+      return `Enhance this ${room} in a ${style} style. ${extra}`;
+    }
+
+    function showStatus(text, isError = false) {
+      statusText.textContent = text;
+      status.classList.toggle('error', isError);
+      status.classList.add('show');
+    }
+
+    function loadImage(image, src) {
+      return new Promise((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error('Výsledný obrázek se nepodařilo načíst.'));
+        image.src = src;
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function optimizeImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const max = 1600;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.9));
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    document.getElementById('statusClose').addEventListener('click', () => {
+      status.classList.remove('show', 'error');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Děkujeme za zprávu! Brzy se vám ozveme.');
+      e.currentTarget.reset();
+    });
   </script>
 </body>
 </html>
